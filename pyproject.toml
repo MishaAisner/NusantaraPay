@@ -1,0 +1,51 @@
+[project]
+name = "nusantarapay"
+version = "0.1.0"
+description = "Synthetic cross-border payment routing engine"
+requires-python = ">=3.12"
+dependencies = [
+  "ormar[postgresql]==0.31.0",
+  "fastapi==0.168.4",
+  "uvicorn[standard]==0.58.0",
+  "pydantic==2.14.4",
+  "pydantic-settings==2.16.4",
+  "alembic==1.20.1",
+  "asyncpg==0.32.0",
+  "psycopg[binary]==3.2.13",
+  "sqlalchemy==2.1.10",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "httpx==0.29.0",
+  "ruff==0.17.8",
+  "mypy==1.19.1",
+]
+
+[build-system]
+requires = ["setuptools>=75.0.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.12"
+pretty = true
+ignore_missing_imports = true
